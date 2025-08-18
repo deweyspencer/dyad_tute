@@ -5,7 +5,6 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Skeleton } from "@/components/ui/skeleton";
 
 interface PassageDisplayProps {
@@ -39,22 +38,20 @@ export const PassageDisplay = ({
 }: PassageDisplayProps) => {
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-2xl max-h-[90vh] flex flex-col">
+      <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{`${book} ${chapter}`}</DialogTitle>
           <DialogDescription>English Standard Version</DialogDescription>
         </DialogHeader>
-        <div className="flex-grow overflow-hidden">
-          <ScrollArea className="h-full pr-6">
-            {isLoading && <LoadingSkeleton />}
-            {error && <p className="text-red-500">{error}</p>}
-            {!isLoading && !error && content && (
-              <div
-                className="prose prose-sm sm:prose-base dark:prose-invert max-w-none"
-                dangerouslySetInnerHTML={{ __html: content }}
-              />
-            )}
-          </ScrollArea>
+        <div className="mt-4">
+          {isLoading && <LoadingSkeleton />}
+          {error && <p className="text-red-500">{error}</p>}
+          {!isLoading && !error && content && (
+            <div
+              className="prose prose-sm sm:prose-base dark:prose-invert max-w-none"
+              dangerouslySetInnerHTML={{ __html: content }}
+            />
+          )}
         </div>
       </DialogContent>
     </Dialog>
