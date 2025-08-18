@@ -10,6 +10,10 @@ import { PassageDisplay } from "@/components/PassageDisplay";
 import { oldTestamentBooks, newTestamentBooks, Book } from "@/lib/bibleBooks";
 import { getPassageHtml } from "@/services/esvApi";
 import { MadeWithDyad } from "@/components/made-with-dyad";
+import { useAuth } from "@/providers/AuthProvider";
+import { Button } from "@/components/ui/button";
+import { supabase } from "@/integrations/supabase/client";
+import { useNavigate } from "react-router-dom";
 
 interface SelectedChapter {
   book: string;
@@ -21,6 +25,13 @@ const Index = () => {
   const [passageContent, setPassageContent] = useState<string>("");
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const { user } = useAuth();
+  const navigate = useNavigate();
+
+  const handleSignOut = async () => {
+    await supabase.auth.signOut();
+    navigate('/login');
+  };
 
   const handleChapterSelect = async (bookName: string, chapter: number) => {
     setSelectedChapter({ book: bookName, chapter });
@@ -60,6 +71,12 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <header className="bg-white shadow-sm sticky top-0 z-10">
+        <div className="container mx-auto px-4 py-4 flex justify-between items-center">
+          {user && <p className="text-lg">Hello, {user.email}</p>}
+          <Button onClick={handleSignOut} variant="outline">Sign Out</Button>
+        </div>
+      </header>
       <div className="container mx-auto px-4 py-8">
         <header className="text-center mb-8">
           <h1 className="text-4xl font-extrabold tracking-tight lg:text-5xl">
